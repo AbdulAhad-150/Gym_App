@@ -1,4 +1,4 @@
-# fitness_tracking_app
+# gym_app
 
 A new Flutter project.
 
