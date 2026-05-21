@@ -98,6 +98,36 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  void deleteExercise(String workoutName, String exerciseName) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete Exercise'),
+        content: const Text('Are you sure you want to delete this exercise?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              final workoutData = Provider.of<WorkoutData>(
+                context,
+                listen: false,
+              );
+              workoutData.deleteExercise(
+                workoutName,
+                exerciseName,
+              ); // pass both
+              Navigator.pop(context);
+            },
+            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+  }
+
   void goToWorkoutPage(String workoutId, String workoutName) {
     Navigator.push(
       context,

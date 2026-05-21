@@ -25,7 +25,11 @@ class WorkoutData extends ChangeNotifier {
     await loadHeatMap();
   }
 
-  void save() async {
+  // void save() async {
+  //   await db.saveWorkouts(workoutList);
+  //   notifyListeners();
+  // }
+  Future<void> save() async {
     await db.saveWorkouts(workoutList);
     notifyListeners();
   }
@@ -63,10 +67,15 @@ class WorkoutData extends ChangeNotifier {
     save();
   }
 
-  void deleteExercise(String workoutName, String exerciseName) {
+  // void deleteExercise(String workoutName, String exerciseName) {
+  //   final workout = getRelevantWorkout(workoutName);
+  //   workout?.exercises.removeWhere((e) => e.name == exerciseName);
+  //   save();
+  // }
+  Future<void> deleteExercise(String workoutName, String exerciseName) async {
     final workout = getRelevantWorkout(workoutName);
     workout?.exercises.removeWhere((e) => e.name == exerciseName);
-    save();
+    await save();
   }
 
   void checkOffExercise(String workoutName, String exerciseName) {

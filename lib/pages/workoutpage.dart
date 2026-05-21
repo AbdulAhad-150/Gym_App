@@ -171,7 +171,8 @@ class _WorkoutPageState extends State<WorkoutPage> {
                     .getRelevantWorkout(widget.workoutName)!
                     .exercises[index]
                     .name,
-              ),
+              ), // ✅ Fix
+              workoutName: widget.workoutName,
             ),
           ),
         ),
