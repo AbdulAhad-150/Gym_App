@@ -180,56 +180,62 @@ class _HomePageState extends State<HomePage> {
                   itemBuilder: (context, index) {
                     final workout = value.getWorkoutList()[index];
 
-                    return Slidable(
-                      endActionPane: ActionPane(
-                        motion: const BehindMotion(),
-                        children: [
-                          SlidableAction(
-                            backgroundColor: Color(0xFF1E88E5),
-                            borderRadius: BorderRadius.circular(20),
-                            icon: Icons.delete,
-                            label: 'Delete',
-                            onPressed: (context) =>
-                                delete(workout.name), // FIXED
-                          ),
-                        ],
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: 6,
                       ),
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                          vertical: 20,
-                          horizontal: 6,
-                        ),
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.05),
-                              blurRadius: 6,
-                              offset: const Offset(0, 3),
+                      child: Slidable(
+                        endActionPane: ActionPane(
+                          extentRatio: 0.22,
+                          motion: const BehindMotion(),
+                          children: [
+                            SlidableAction(
+                              backgroundColor: Color(0xFFE53935),
+                              borderRadius: BorderRadius.circular(12),
+                              icon: Icons.delete,
+                              onPressed: (context) =>
+                                  delete(workout.name), // FIXED
                             ),
                           ],
                         ),
-                        child: ListTile(
-                          leading: const Icon(
-                            Icons.fitness_center,
-                            color: Color(0xFF43A047),
-                          ), // Green accent
-                          title: Text(
-                            workout.name,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 18,
-                              color: Color(0xFF1E88E5), // Blue primary
-                            ),
+                        child: Container(
+                          // margin: const EdgeInsets.symmetric(
+                          //   vertical: 20,
+                          //   horizontal: 6,
+                          // ),
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.05),
+                                blurRadius: 6,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
                           ),
-                          trailing: IconButton(
-                            onPressed: () =>
-                                goToWorkoutPage(workout.id, workout.name),
-                            icon: const Icon(
-                              Icons.arrow_forward_ios,
-                              color: Color(0xFF43A047), // Green
+                          child: ListTile(
+                            leading: const Icon(
+                              Icons.fitness_center,
+                              color: Color(0xFF43A047),
+                            ), // Green accent
+                            title: Text(
+                              workout.name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 18,
+                                color: Color(0xFF1E88E5), // Blue primary
+                              ),
+                            ),
+                            trailing: IconButton(
+                              onPressed: () =>
+                                  goToWorkoutPage(workout.id, workout.name),
+                              icon: const Icon(
+                                Icons.arrow_forward_ios,
+                                color: Color(0xFF43A047), // Green
+                              ),
                             ),
                           ),
                         ),

@@ -87,56 +87,67 @@ class ExerciseTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Slidable(
-      endActionPane: ActionPane(
-        motion: const BehindMotion(),
-        children: [
-          SlidableAction(
-            // autoClose: true,
-            backgroundColor: Color(0xFF1E88E5),
-            borderRadius: BorderRadius.circular(20),
-            icon: Icons.delete,
-            label: 'Delete',
-            onPressed: (context) => _confirmDelete(context),
-          ),
-        ],
-      ),
-
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 6),
-        padding: const EdgeInsets.all(1),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 6,
-              offset: const Offset(0, 3),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        vertical: 8,
+        horizontal: 6,
+      ), // ← moved here
+      child: Slidable(
+        endActionPane: ActionPane(
+          extentRatio: 0.22,
+          motion: const BehindMotion(),
+          children: [
+            SlidableAction(
+              backgroundColor: Color(0xFFE53935),
+              borderRadius: BorderRadius.circular(12),
+              icon: Icons.delete,
+              // removed label
+              onPressed: (context) => _confirmDelete(context),
             ),
           ],
         ),
-        child: ListTile(
-          title: Text(
-            exerciseName,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: 20,
-              color: Color(0xFF1E88E5),
-            ),
-          ),
-          subtitle: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Chip(label: Text("${weight} kg")),
-              Chip(label: Text("${reps} reps")),
-              Chip(label: Text("${sets} sets")),
+        child: Container(
+          // margin removed from here ✅
+          padding: const EdgeInsets.all(1),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 6,
+                offset: const Offset(0, 3),
+              ),
             ],
           ),
-          trailing: Checkbox(
-            value: isCompleted,
-            onChanged: onCheckChanged,
-            activeColor: Color(0xFF43A047),
+          child: ListTile(
+            title: Text(
+              exerciseName,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 20,
+                color: Color(0xFF1E88E5),
+              ),
+            ),
+            subtitle: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Chip(
+                  label: Text("$weight kg", overflow: TextOverflow.ellipsis),
+                ),
+                Chip(
+                  label: Text("$reps reps", overflow: TextOverflow.ellipsis),
+                ),
+                Chip(
+                  label: Text("$sets sets", overflow: TextOverflow.ellipsis),
+                ),
+              ],
+            ),
+            trailing: Checkbox(
+              value: isCompleted,
+              onChanged: onCheckChanged,
+              activeColor: const Color(0xFF43A047),
+            ),
           ),
         ),
       ),
